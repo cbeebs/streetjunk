@@ -1,0 +1,48 @@
+name: StreetJunk daily
+
+on:
+  schedule:
+    # 03:00 and 04:00 UTC (04:00-05:00 London in summer, 03:00-04:00 in winter).
+    # The second run is a safety retry; the duplicate guard stops double posting.
+    - cron: "0 3 * * *"
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry_run = make an image, post nothing. ig_check = test Instagram login only. publish = REAL post to Instagram."
+        type: choice
+        default: dry_run
+        options: [dry_run, ig_check, publish]
+
+concurrency:
+  group: streetjunk
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Configure git
+        run: |
+          git config user.name "streetjunk-bot"
+          git config user.email "streetjunk-bot@users.noreply.github.com"
+      - name: Run edition
+        env:
+          MODE: ${{ github.event.inputs.mode || 'publish' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          GH_PAT: ${{ secrets.GH_PAT }}
+          IMAGE_MODEL: ${{ vars.IMAGE_MODEL }}
+          TEXT_MODEL: ${{ vars.TEXT_MODEL }}
+        run: python streetjunk.py
