@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""StreetJunk daily edition: research -> image -> QA -> caption -> Instagram.
+
+MODE=dry_run   make an image, post nothing (saved under editions/test/)
+MODE=ig_check  check the Instagram token and account only, post nothing
+MODE=publish   full run: waits until 07:00 London, then posts to @streetjunk via the Instagram API
+               (if run after 07:00 it posts immediately)
+"""
+import base64, datetime as dt, io, json, os, random, subprocess, sys, time
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import anthropic
+import requests
+from PIL import Image
+
+LONDON = ZoneInfo("Europe/London")
+ROOT = Path(__file__).parent
+MODE = os.environ.get("MODE", "dry_run")
+TEXT_MODEL = os.environ.get("TEXT_MODEL") or "claude-sonnet-5-5"
+IMAGE_MODEL = os.environ.get("IMAGE_MODEL") or "gpt-image-2"
+IG_VER = os.environ.get("IG_API_VERSION") or "v26.0"
+IG = f"https://graph.instagram.com/{IG_VER}"
+IG_TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
+IG_USER = os.environ.get("IG_USER_ID", "")
+REPO = os.environ.get("GITHUB_REPOSITORY", "cbeebs/streetjunk")
+BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
+client = anthropic.Anthropic()
+
+
+def log(*a):
+    print(time.strftime("%H:%M:%S"), *a, flush=True)
+
+
+def save(path, rec):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(rec, indent=2, ensure_ascii=False))
+
+
+def git_push(msg):
+    subprocess.run(["git", "add", "editions"], check=True)
+    if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
+        return
+    subprocess.run(["git", "commit", "-m", msg], check=True)
+    for _ in range(4):
+        if subprocess.run(["git", "push"]).returncode == 0:
+            return
+        subprocess.run(["git", "pull", "--rebase"])
+        time.sleep(3)
+    raise RuntimeError("git push failed")
+
+
+# ---------- Claude helpers ----------
+def extract_json(text):
+    a, b = text.find("{"), text.rfind("}")
+    if a < 0 or b < 0:
+        raise ValueError("no JSON in model output")
+    return json.loads(text[a:b + 1])
+
+
+def claude_json(system, content, tools=None, max_tokens=8000):
+    msgs = [{"role": "user", "content": content}]
+    kw = {"tools": tools} if tools else {}
+    for _ in range(8):
+        r = client.messages.create(model=TEXT_MODEL, max_tokens=max_tokens, system=system, messages=msgs, **kw)
+        if r.stop_reason == "pause_turn":
+            msgs.append({"role": "assistant", "content": r.content})
+            continue
+        break
+    return extract_json("".join(b.text for b in r.content if b.type == "text"))
+
+
+def history_summary():
+    rows = []
+    for p in sorted((ROOT / "editions").glob("20*.json"))[-14:]:
+        try:
+            d = json.loads(p.read_text())
+            rows.append({"date": d.get("date"), "concept": d.get("concept"),
+                         "stories": [s.get("summary", "")[:90] for s in d.get("stories", [])]})
+        except Exception:
+            pass
+    return rows
+
+
+def research(target, window_start, window_end):
+    brief = (ROOT / "brief.md").read_text()
+    system = ("You are the editorial director and art director of StreetJunk. Use web search extensively "
+              "to find REAL, verified news. Reply with a single JSON object only, no prose.")
+    user = f"""MASTER BRIEF:
+{brief}
+
+Edition date (London): {target}. Editorial window: {window_start} to {window_end} (Europe/London).
+Recent editions (avoid repeating concepts, compositions and stories): {json.dumps(history_summary())}
+
+Task:
+1. Search globally (aim for 12+ searches across continents, non-English and regional sources included). Select 8-12 verified stories from the window with a balanced emotional and geographic spread. Verify each against at least one reliable outlet.
+2. Design ONE coherent miniature-world composition for the day (not separate scenes), with 2-4 monumental standout elements, mood and palette notes.
+3. Write scene_description: a detailed, concrete visual description of the whole image (landscape, monumental elements, crowd groups, small hidden details tied to the stories). It must contain NO text, signage, letters, logos or flags with writing. Do not depict identifiable real people photorealistically; use caricature archetypes and symbols (a golden crown on a podium, a hollow suit at a lectern, etc). Treat tragedy with dignity.
+4. Score the day as a whole, integers 0-9: T tension, G grief and suffering, A absurdity, H hope, W wonder.
+
+JSON schema:
+{{"stories":[{{"summary":"","publication":"","url":"","published":"YYYY-MM-DD","location":"","status":"confirmed|developing|alleged"}}],
+"concept":"one sentence","mood":"","palette":"","standout_features":[""],"scene_description":"","scores":{{"T":0,"G":0,"A":0,"H":0,"W":0}},"editorial_notes":""}}"""
+    tools = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 20}]
+    return claude_json(system, user, tools=tools, max_tokens=10000)
+
+
+STYLE_PROMPT = """Create a portrait 4:5 illustration in the exact visual language of the reference images (the first reference is the principal guide for colour, tone and aesthetic; do not copy any composition from them).
+Dense, panoramic, interconnected miniature world with hundreds of tiny, individually drawn, highly varied people and small scenes; monumental elements emerging from the crowd; a sophisticated, slightly dystopian Where's Wally for adults, independent graphic design from Copenhagen, London and New York.
+Hand-drawn, imperfect, idiosyncratic characters: different silhouettes, proportions, expressions and postures, uneven eyes, unusual faces, crooked stances, wobbly ink outlines, uneven line weight, rough screen-print and printed-paper texture, grain, imperfect fills, subtle misregistration. Muted dusty aged palette (dusty reds, sage greens, faded blues, muted yellows, ochre, rust, charcoal, off-white) adapted to the mood. No empty areas; many small discoveries rewarding close inspection.
+ABSOLUTELY NO words, letters, numbers, headlines, slogans, labels, signs with writing, typography, logos, signatures or watermarks anywhere. No title or caption in the image. Not glossy, not vector-perfect, not children's cartoon, not stock art.
+
+TODAY'S EDITION
+Mood: {mood}
+Palette: {palette}
+Standout features: {standouts}
+Scene: {scene}
+"""
+
+
+# ---------- images ----------
+def pick_references():
+    refs = sorted(p for p in (ROOT / "references").iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
+    main = [p for p in refs if p.name.startswith("01")] or refs[:1]
+    others = [p for p in refs if p not in main]
+    chosen = main + random.sample(others, min(3, len(others)))
+    out = []
+    for p in chosen:
+        im = Image.open(p).convert("RGB")
+        im.thumbnail((1024, 1024))
+        buf = io.BytesIO()
+        im.save(buf, "JPEG", quality=90)
+        out.append((p.name, buf.getvalue()))
+    return out
+
+
+def generate_image(prompt, refs):
+    last = None
+    for size in ("1280x1600", "1024x1536"):
+        files = [("image[]", (n + ".jpg", b, "image/jpeg")) for n, b in refs]
+        data = {"model": IMAGE_MODEL, "prompt": prompt, "quality": "high", "size": size, "n": "1"}
+        r = requests.post("https://api.openai.com/v1/images/edits",
+                          headers={"Authorization": "Bearer " + os.environ["OPENAI_API_KEY"]},
+                          data=data, files=files, timeout=900)
+        if r.status_code == 200:
+            return Image.open(io.BytesIO(base64.b64decode(r.json()["data"][0]["b64_json"]))).convert("RGB")
+        last = f"{r.status_code} {r.text[:400]}"
+        log("image request failed:", last)
+        if r.status_code in (429, 500, 502, 503):
+            time.sleep(20)
+    raise RuntimeError("OpenAI image generation failed: " + str(last))
+
+
+def to_4x5(im):
+    w, h = im.size
+    if w / h > 0.8:
+        nw = int(h * 0.8)
+        im = im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h))
+    else:
+        nh = int(w / 0.8)
+        im = im.crop((0, (h - nh) // 2, w, (h - nh) // 2 + nh))
+    return im
+
+
+def qa(path):
+    im = Image.open(path)
+    im.thumbnail((1800, 1800))
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=88)
+    b64 = base64.b64encode(buf.getvalue()).decode()
+    content = [{"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": b64}},
+               {"type": "text", "text": """Quality-check this StreetJunk artwork. Reply with JSON only:
+{"pass":true|false,"issues":["..."]}
+FAIL if any of: legible words, letters, numbers, logos, signatures or watermarks anywhere; large empty or simplistic areas; not a dense crowded miniature world; glossy or generic AI look; repetitive identical faces; badly broken anatomy or melted details across main figures; offensive stereotype imagery; cropped or broken composition. Minor imperfections are fine because the style is hand-drawn."""}]
+    return claude_json("You are a strict art director.", content, max_tokens=800)
+
+
+# ---------- Instagram ----------
+def ig_headers():
+    return {"Authorization": "Bearer " + IG_TOKEN}
+
+
+def refresh_token():
+    """Extend the 60-day token. If GH_PAT is set, also store the new token in the GitHub secret."""
+    global IG_TOKEN
+    r = requests.get("https://graph.instagram.com/refresh_access_token",
+                     params={"grant_type": "ig_refresh_token", "access_token": IG_TOKEN}, timeout=60)
+    if r.status_code != 200:
+        log("token refresh skipped:", r.text[:200])
+        return
+    j = r.json()
+    log("token valid for ~", int(j.get("expires_in", 0)) // 86400, "more days")
+    new = j.get("access_token")
+    pat = os.environ.get("GH_PAT")
+    if new and pat and new != IG_TOKEN:
+        try:
+            from nacl import encoding, public
+            h = {"Authorization": "Bearer " + pat, "Accept": "application/vnd.github+json"}
+            k = requests.get(f"https://api.github.com/repos/{REPO}/actions/secrets/public-key", headers=h, timeout=30).json()
+            box = public.SealedBox(public.PublicKey(k["key"].encode(), encoding.Base64Encoder()))
+            enc = base64.b64encode(box.encrypt(new.encode())).decode()
+            requests.put(f"https://api.github.com/repos/{REPO}/actions/secrets/IG_ACCESS_TOKEN", headers=h,
+                         json={"encrypted_value": enc, "key_id": k["key_id"]}, timeout=30).raise_for_status()
+            log("stored refreshed token in GitHub secret")
+        except Exception as e:
+            log("could not store refreshed token:", e)
+    if new:
+        IG_TOKEN = new
+
+
+def ig_check():
+    r = requests.get(f"{IG}/me", params={"fields": "user_id,username,account_type"}, headers=ig_headers(), timeout=60)
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram token check failed {r.status_code}: {r.text[:400]}")
+    j = r.json()
+    log("Instagram says:", j)
+    if IG_USER and str(j.get("user_id", j.get("id", ""))) not in ("", IG_USER):
+        raise RuntimeError("IG_USER_ID does not match the account the token belongs to")
+    return j
+
+
+def already_posted(caption):
+    r = requests.get(f"{IG}/{IG_USER}/media", params={"fields": "id,caption,permalink,timestamp", "limit": 10},
+                     headers=ig_headers(), timeout=60)
+    if r.status_code == 200:
+        for m in r.json().get("data", []):
+            if (m.get("caption") or "").strip() == caption:
+                return m
+    return None
+
+
+def ig_publish(caption, url):
+    for _ in range(12):  # wait for raw.githubusercontent.com to serve the new file
+        if requests.head(url, timeout=30).status_code == 200:
+            break
+        time.sleep(5)
+    data = {"image_url": url, "caption": caption, "is_ai_generated": "true"}
+    r = requests.post(f"{IG}/{IG_USER}/media", data=data, headers=ig_headers(), timeout=120)
+    if r.status_code == 400 and "is_ai_generated" in r.text:
+        log("is_ai_generated not accepted on this host; retrying without it")
+        data.pop("is_ai_generated")
+        r = requests.post(f"{IG}/{IG_USER}/media", data=data, headers=ig_headers(), timeout=120)
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram container failed {r.status_code}: {r.text[:500]}")
+    cid = r.json()["id"]
+    for _ in range(30):
+        st = requests.get(f"{IG}/{cid}", params={"fields": "status_code,status"}, headers=ig_headers(), timeout=60).json()
+        log("container status:", st)
+        if st.get("status_code") == "FINISHED":
+            break
+        if st.get("status_code") in ("ERROR", "EXPIRED"):
+            raise RuntimeError("Instagram container error: " + json.dumps(st))
+        time.sleep(5)
+    else:
+        raise RuntimeError("Instagram container never finished")
+    r = requests.post(f"{IG}/{IG_USER}/media_publish", data={"creation_id": cid}, headers=ig_headers(), timeout=120)
+    if r.status_code != 200:
+        raise RuntimeError(f"Instagram publish failed {r.status_code}: {r.text[:500]}")
+    mid = r.json()["id"]
+    info = requests.get(f"{IG}/{mid}", params={"fields": "id,permalink,timestamp,caption"}, headers=ig_headers(), timeout=60)
+    if info.status_code != 200:
+        raise RuntimeError("Published but could not read the post back: " + info.text[:300])
+    return mid, info.json()
+
+
+# ---------- modes ----------
+def run_edition():
+    now = dt.datetime.now(LONDON)
+    target = now.date()
+    publish = MODE == "publish"
+    stamp = str(target) if publish else "test/" + now.strftime("%Y%m%d-%H%M%S")
+    rec_path, img_path = ROOT / "editions" / f"{stamp}.json", ROOT / "editions" / f"{stamp}.jpg"
+    rec = {"date": str(target), "mode": MODE, "status": "started", "stage": "start", "started": now.isoformat()}
+    if publish and rec_path.exists():
+        old = json.loads(rec_path.read_text())
+        if old.get("status") in ("published", "scheduled"):
+            log("edition already published for", target, "- nothing to do")
+            return
+        if old.get("status") == "generated" and img_path.exists():
+            rec = old
+            log("resuming from generated image")
+    try:
+        if rec["status"] != "generated":
+            rec["stage"] = "research"
+            window_end = now.replace(minute=0, second=0, microsecond=0)
+            data = None
+            for attempt in range(3):
+                try:
+                    data = research(target, (window_end - dt.timedelta(hours=24)).isoformat(), window_end.isoformat())
+                    break
+                except Exception as e:
+                    log("research attempt failed:", e)
+                    time.sleep(15)
+            if not data:
+                raise RuntimeError("research failed after 3 attempts")
+            rec.update(stories=data["stories"], concept=data["concept"], mood=data["mood"], palette=data["palette"],
+                       standout_features=data["standout_features"], scene_description=data["scene_description"],
+                       scores={k: max(0, min(9, int(v))) for k, v in data["scores"].items()},
+                       editorial_notes=data.get("editorial_notes", ""))
+            doy = target.timetuple().tm_yday
+            s = rec["scores"]
+            rec["caption"] = f"SJ/{target.year}.{doy:03d} // T{s['T']:02d}-G{s['G']:02d}-A{s['A']:02d}-H{s['H']:02d}-W{s['W']:02d}"
+            rec["stage"] = "image"
+            prompt = STYLE_PROMPT.format(mood=rec["mood"], palette=rec["palette"],
+                                         standouts="; ".join(rec["standout_features"]), scene=rec["scene_description"])
+            ok = False
+            for attempt in range(1, 4):
+                refs = pick_references()
+                rec["references_used"] = [n for n, _ in refs]
+                im = to_4x5(generate_image(prompt, refs))
+                img_path.parent.mkdir(parents=True, exist_ok=True)
+                im.save(img_path, "JPEG", quality=95)
+                verdict = qa(img_path)
+                rec.setdefault("qa", []).append(verdict)
+                log(f"attempt {attempt} QA:", verdict)
+                if verdict.get("pass"):
+                    ok = True
+                    break
+            if not ok:
+                raise RuntimeError("image failed QA 3 times; not publishing")
+            rec["status"], rec["stage"], rec["image"] = "generated", "saved", img_path.name
+            save(rec_path, rec)
+            git_push(f"edition {stamp} ({MODE})")
+        if not publish:
+            rec["status"] = "test_complete"
+            save(rec_path, rec)
+            git_push(f"test edition {stamp}")
+            print("DRY RUN COMPLETE. Caption:", rec["caption"], "| image:", img_path.name)
+            return
+        rec["stage"] = "instagram"
+        refresh_token()
+        ig_check()
+        pub_dt = dt.datetime.combine(target, dt.time(7, 0), LONDON)
+        while dt.datetime.now(LONDON) < pub_dt:  # hold until 07:00 London
+            time.sleep(min(60, max(1, (pub_dt - dt.datetime.now(LONDON)).total_seconds())))
+        prior = already_posted(rec["caption"])  # guards against double posting after a partial failure
+        if prior:
+            mid, info = prior["id"], prior
+            log("this edition is already on Instagram; not posting again")
+        else:
+            url = f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/editions/{stamp}.jpg"
+            mid, info = ig_publish(rec["caption"], url)
+        rec.update(instagram_media_id=mid, instagram_permalink=info.get("permalink"), instagram_timestamp=info.get("timestamp"),
+                   status="published", stage="done", confirmed_at=dt.datetime.now(LONDON).isoformat())
+        save(rec_path, rec)
+        git_push(f"published {stamp}")
+        print("PUBLISHED", rec["caption"], info.get("permalink"))
+    except Exception as e:
+        rec.update(status="failed" if rec.get("status") != "generated" else "generated", error=str(e), failed_stage=rec.get("stage"))
+        save(rec_path, rec)
+        try:
+            git_push(f"failure record {stamp}")
+        except Exception:
+            pass
+        raise
+
+
+if __name__ == "__main__":
+    log("mode:", MODE, "| text model:", TEXT_MODEL, "| image model:", IMAGE_MODEL)
+    if MODE == "ig_check":
+        refresh_token()
+        ig_check()
+        print("INSTAGRAM CHECK PASSED (nothing was posted)")
+    else:
+        run_edition()
