@@ -19,8 +19,8 @@ ROOT = Path(__file__).parent
 MODE = os.environ.get("MODE", "dry_run")
 TEXT_MODEL = os.environ.get("TEXT_MODEL") or "claude-sonnet-5-5"
 IMAGE_MODEL = os.environ.get("IMAGE_MODEL") or "gpt-image-2"
-IG_VER = os.environ.get("IG_API_VERSION") or "v26.0"
-IG = f"https://graph.instagram.com/{IG_VER}"
+IG_VER = os.environ.get("IG_API_VERSION") or "v27.0"
+IG = f"https://graph.facebook.com/{IG_VER}"  # Instagram API with Unified Login
 IG_TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
 IG_USER = os.environ.get("IG_USER_ID", "")
 REPO = os.environ.get("GITHUB_REPOSITORY", "cbeebs/streetjunk")
@@ -193,42 +193,26 @@ def ig_headers():
 
 
 def refresh_token():
-    """Extend the 60-day token. If GH_PAT is set, also store the new token in the GitHub secret."""
-    global IG_TOKEN
-    r = requests.get("https://graph.instagram.com/refresh_access_token",
-                     params={"grant_type": "ig_refresh_token", "access_token": IG_TOKEN}, timeout=60)
-    if r.status_code != 200:
-        log("token refresh skipped:", r.text[:200])
-        return
-    j = r.json()
-    log("token valid for ~", int(j.get("expires_in", 0)) // 86400, "more days")
-    new = j.get("access_token")
-    pat = os.environ.get("GH_PAT")
-    if new and pat and new != IG_TOKEN:
-        try:
-            from nacl import encoding, public
-            h = {"Authorization": "Bearer " + pat, "Accept": "application/vnd.github+json"}
-            k = requests.get(f"https://api.github.com/repos/{REPO}/actions/secrets/public-key", headers=h, timeout=30).json()
-            box = public.SealedBox(public.PublicKey(k["key"].encode(), encoding.Base64Encoder()))
-            enc = base64.b64encode(box.encrypt(new.encode())).decode()
-            requests.put(f"https://api.github.com/repos/{REPO}/actions/secrets/IG_ACCESS_TOKEN", headers=h,
-                         json={"encrypted_value": enc, "key_id": k["key_id"]}, timeout=30).raise_for_status()
-            log("stored refreshed token in GitHub secret")
-        except Exception as e:
-            log("could not store refreshed token:", e)
-    if new:
-        IG_TOKEN = new
+    """Unified Login tokens are system-user tokens; nothing to refresh here."""
+    return
 
 
 def ig_check():
-    r = requests.get(f"{IG}/me", params={"fields": "user_id,username,account_type"}, headers=ig_headers(), timeout=60)
+    r = requests.get(f"{IG}/me/assigned_instagram_accounts", params={"fields": "id,username"}, headers=ig_headers(), timeout=60)
     if r.status_code != 200:
         raise RuntimeError(f"Instagram token check failed {r.status_code}: {r.text[:400]}")
-    j = r.json()
-    log("Instagram says:", j)
-    if IG_USER and str(j.get("user_id", j.get("id", ""))) not in ("", IG_USER):
-        raise RuntimeError("IG_USER_ID does not match the account the token belongs to")
-    return j
+    accounts = r.json().get("data", [])
+    log("Instagram accounts this token can use:", accounts)
+    for acc in accounts:
+        print(f"ACCOUNT: @{acc.get('username')}  ID: {acc.get('id')}")
+    if not IG_USER:
+        print("Add the ID above as the GitHub secret IG_USER_ID, then run ig_check again.")
+        return accounts
+    r2 = requests.get(f"{IG}/{IG_USER}", params={"fields": "id,username"}, headers=ig_headers(), timeout=60)
+    if r2.status_code != 200:
+        raise RuntimeError(f"IG_USER_ID not usable {r2.status_code}: {r2.text[:400]}")
+    log("Account OK:", r2.json())
+    return accounts
 
 
 def already_posted(caption):
@@ -340,7 +324,8 @@ def run_edition():
             print("DRY RUN COMPLETE. Caption:", rec["caption"], "| image:", img_path.name)
             return
         rec["stage"] = "instagram"
-        refresh_token()
+        if not IG_USER:
+            raise RuntimeError("IG_USER_ID secret is missing")
         ig_check()
         pub_dt = dt.datetime.combine(target, dt.time(7, 0), LONDON)
         while dt.datetime.now(LONDON) < pub_dt:  # hold until 07:00 London
@@ -370,8 +355,7 @@ def run_edition():
 if __name__ == "__main__":
     log("mode:", MODE, "| text model:", TEXT_MODEL, "| image model:", IMAGE_MODEL)
     if MODE == "ig_check":
-        refresh_token()
         ig_check()
-        print("INSTAGRAM CHECK PASSED (nothing was posted)")
+        print("INSTAGRAM CHECK DONE (nothing was posted)")
     else:
         run_edition()
