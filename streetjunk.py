@@ -119,9 +119,21 @@ Scene: {scene}
 
 
 # ---------- images ----------
+PRINCIPAL_HINTS = ("C47F1EE3", "01")  # file name contains/starts with this = the main style reference
+
+
 def pick_references():
-    refs = sorted(p for p in (ROOT / "references").iterdir() if p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp"))
-    main = [p for p in refs if p.name.startswith("01")] or refs[:1]
+    exts = (".png", ".jpg", ".jpeg", ".webp")
+    folders = [ROOT / "references", ROOT]  # images in the repo root also count
+    refs = sorted({p for f in folders if f.exists() for p in f.iterdir() if p.is_file() and p.suffix.lower() in exts})
+    if not refs:
+        raise RuntimeError("no reference images found")
+    main = []
+    for h in PRINCIPAL_HINTS:
+        main = [p for p in refs if (h in p.name if len(h) > 2 else p.name.startswith(h))]
+        if main:
+            break
+    main = main[:1] or refs[:1]
     others = [p for p in refs if p not in main]
     chosen = main + random.sample(others, min(3, len(others)))
     out = []
