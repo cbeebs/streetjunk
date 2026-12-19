@@ -9,10 +9,10 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "dry_run = make an image, post nothing. ig_check = test Instagram login only. publish = REAL post to Instagram."
+        description: "dry_run = make an image, post nothing. ig_check = test Instagram login only. publish_now = REAL post to Instagram right now. publish = REAL post, held until 07:00 London."
         type: choice
         default: dry_run
-        options: [dry_run, ig_check, publish]
+        options: [dry_run, ig_check, publish_now, publish]
 
 concurrency:
   group: streetjunk

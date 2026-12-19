@@ -3,6 +3,7 @@
 
 MODE=dry_run   make an image, post nothing (saved under editions/test/)
 MODE=ig_check  check the Instagram token and account only, post nothing
+MODE=publish_now  full run, posts to Instagram as soon as the image is ready (use for the first real test)
 MODE=publish   full run: waits until 07:00 London, then posts to @streetjunk via the Instagram API
                (if run after 07:00 it posts immediately)
 """
@@ -84,11 +85,16 @@ def claude_json(system, content, tools=None, max_tokens=8000):
 
 def history_summary():
     rows = []
-    for p in sorted((ROOT / "editions").glob("20*.json"))[-14:]:
+    for p in sorted((ROOT / "editions").glob("20*.json"))[-10:]:
         try:
             d = json.loads(p.read_text())
-            rows.append({"date": d.get("date"), "concept": d.get("concept"),
-                         "stories": [s.get("summary", "")[:90] for s in d.get("stories", [])]})
+            if d.get("status") not in ("published", "scheduled", "generated"):
+                continue
+            rows.append({"date": d.get("date"), "concept": d.get("concept"), "layout": d.get("layout"),
+                         "mood": d.get("mood"), "palette": d.get("palette"),
+                         "standout_features": d.get("standout_features"),
+                         "continuing_threads": d.get("continuing_threads"),
+                         "stories": [x.get("summary", "")[:160] for x in d.get("stories", [])]})
         except Exception:
             pass
     return rows
@@ -102,8 +108,9 @@ def research(target, window_start, window_end):
         f"""Edition date (London): {target}. Editorial window: {window_start} to {window_end} (Europe/London).
 Recent editions (avoid repeating stories): {json.dumps(history_summary())}
 
+The run happens in the early morning, so little will have happened overnight in Europe: use the FULL 24 hours and favour the freshest developments (including stories breaking in Asia, Oceania and the Americas).
 Search globally (about 12 searches across continents; include non-English and regional/local sources, not just US/UK media). Find 8-10 real stories from the window with a balanced spread: geopolitics, conflict or humanitarian, science/tech, nature, sport, culture, humour or absurdity, and something hopeful. Verify each against reliable reporting.
-For each story write one short block: summary (one or two sentences, plain words), publication, url, published date, location, status (confirmed, developing or alleged).
+For each story write one short block: summary (one or two sentences, plain words), publication, url, published date, location, status (confirmed, developing or alleged), and whether it repeats a story from the recent editions above (new, or continuing with what the new development is).
 Plain text list only.""",
         tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 20}], max_tokens=6000)
     log("research notes collected:", len(notes), "chars")
@@ -115,6 +122,13 @@ Plain text list only.""",
 VERIFIED STORY NOTES FOR {target}:
 {notes}
 
+RECENT EDITIONS (for repetition control): {json.dumps(history_summary())}
+
+REPETITION GUIDANCE (loose, use judgement):
+- Prefer fresh stories over ones already covered recently, and avoid several stories from the same event dominating.
+- A genuinely dominant story may come back. If it does, keep its recurring characters, symbols and themes (note them in continuing_threads), but change the narrative moment, surroundings, other scenes, monumental elements, layout and palette so the picture still feels new.
+- Aim for a layout that differs from recent ones, but this is a preference, not a hard rule.
+
 Task:
 1. Convert the notes into the stories list (keep 8-10).
 2. Design ONE coherent miniature-world composition for the day (not separate scenes), with 2-4 monumental standout elements, plus mood and palette notes.
@@ -123,7 +137,7 @@ Task:
 
 JSON schema:
 {{"stories":[{{"summary":"","publication":"","url":"","published":"YYYY-MM-DD","location":"","status":"confirmed"}}],
-"concept":"one sentence","mood":"","palette":"","standout_features":[""],"scene_description":"","scores":{{"T":0,"G":0,"A":0,"H":0,"W":0}},"editorial_notes":""}}"""
+"concept":"one sentence","layout":"one sentence on where the main elements sit","continuing_threads":[""],"mood":"","palette":"","standout_features":[""],"scene_description":"","scores":{{"T":0,"G":0,"A":0,"H":0,"W":0}},"editorial_notes":""}}"""
     return claude_json(system, user, max_tokens=6000)
 
 
@@ -285,7 +299,7 @@ def ig_publish(caption, url):
 def run_edition():
     now = dt.datetime.now(LONDON)
     target = now.date()
-    publish = MODE == "publish"
+    publish = MODE in ("publish", "publish_now")
     stamp = str(target) if publish else "test/" + now.strftime("%Y%m%d-%H%M%S")
     rec_path, img_path = ROOT / "editions" / f"{stamp}.json", ROOT / "editions" / f"{stamp}.jpg"
     rec = {"date": str(target), "mode": MODE, "status": "started", "stage": "start", "started": now.isoformat()}
@@ -311,7 +325,8 @@ def run_edition():
                     time.sleep(15)
             if not data:
                 raise RuntimeError("research failed after 3 attempts")
-            rec.update(stories=data["stories"], concept=data["concept"], mood=data["mood"], palette=data["palette"],
+            rec.update(stories=data["stories"], concept=data["concept"], layout=data.get("layout", ""),
+                       continuing_threads=data.get("continuing_threads", []), mood=data["mood"], palette=data["palette"],
                        standout_features=data["standout_features"], scene_description=data["scene_description"],
                        scores={k: max(0, min(9, int(v))) for k, v in data["scores"].items()},
                        editorial_notes=data.get("editorial_notes", ""))
@@ -350,7 +365,7 @@ def run_edition():
             raise RuntimeError("IG_USER_ID secret is missing")
         ig_check()
         pub_dt = dt.datetime.combine(target, dt.time(7, 0), LONDON)
-        while dt.datetime.now(LONDON) < pub_dt:  # hold until 07:00 London
+        while MODE == "publish" and dt.datetime.now(LONDON) < pub_dt:  # hold until 07:00 London (publish_now skips this)
             time.sleep(min(60, max(1, (pub_dt - dt.datetime.now(LONDON)).total_seconds())))
         prior = already_posted(rec["caption"])  # guards against double posting after a partial failure
         if prior:
