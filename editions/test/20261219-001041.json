@@ -1,0 +1,121 @@
+{
+  "date": "2026-12-19",
+  "mode": "dry_run",
+  "status": "generated",
+  "stage": "saved",
+  "started": "2026-12-19T00:10:41.782361+00:00",
+  "stories": [
+    {
+      "summary": "The UN Security Council set out the final phase of UNIFIL's nearly five-decade presence in southern Lebanon, voting 13 in favour with Russia and China abstaining. The mandate ends on 31 Dec 2026 and withdrawal is expected to finish by the end of 2027. The Council is to decide on future international support for Lebanon by 31 March.",
+      "publication": "UPI (also Anadolu Agency)",
+      "url": "https://www.upi.com/Top_News/World-News/2026/12/18/lebanon-UN-secruity-council-OKs-troop-withdrawal/8781797624049",
+      "published": "2026-12-18",
+      "location": "UN Security Council, New York / southern Lebanon",
+      "status": "confirmed"
+    },
+    {
+      "summary": "Iran reportedly struck eight vessels on Thursday, a record single-day wave since the war began in February. Six were tankers, and the attacks have widened to tugs, cargo ships and ships transferring oil at sea. Foreign Minister Abbas Araghchi said they will continue until the US agrees to a dignified agreement. Single-outlet news brief only, so details are treated cautiously.",
+      "publication": "Havana Times (international briefs)",
+      "url": "https://havanatimes.org/news/international-news-briefs-for-friday-december-18-2026/",
+      "published": "2026-12-18",
+      "location": "Strait of Hormuz / Persian Gulf",
+      "status": "developing"
+    },
+    {
+      "summary": "Hungary lifted its veto on opening clusters 4 and 5 of EU accession talks for Ukraine and Moldova overnight on 16-17 December. Prime Minister Peter Magyar cited a confirmed 10 billion euro EU payout on 23 December, among other reasons. The formal opening was due Friday, but no source confirming it was found.",
+      "publication": "Euronews (18 Dec bulletin); detail from Ukrainska Pravda",
+      "url": "https://www.euronews.com/video/2026/12/18/latest-news-bulletin-december-18th-2026-evening",
+      "published": "2026-12-18",
+      "location": "Brussels, Belgium",
+      "status": "developing"
+    },
+    {
+      "summary": "Six UN and other aid groups told Reuters that the change of government a week ago has not eased restrictions on aid into Gaza, and shortages of medicine and food persist. Foreign Minister Yair Lapid met the founder of World Central Kitchen to discuss expanding humanitarian cooperation. Only the Kerem Shalom crossing is open. Israel's COGAT disputes the aid groups' account.",
+      "publication": "Reuters via Cyprus Mail",
+      "url": "https://cyprus-mail.com/2026/12/18/aid-groups-say-gaza-aid-curbs-persist-under-new-israeli-government",
+      "published": "2026-12-18",
+      "location": "Gaza Strip / Israel",
+      "status": "confirmed"
+    },
+    {
+      "summary": "The toll from the 13 December blast at the Chinakuri coal mine near Asansol, suspected to be caused by a methane build-up, rose to 42 on Friday morning. Rescuers are searching for 20 trapped miners, slowed by toxic gas, fire risk and flooding.",
+      "publication": "Outlook India (also Al Jazeera)",
+      "url": "https://www.outlookindia.com/national/asansol-chinakuri-coal-mine-blast-rescue-operation-toxic-gas-methane-west-bengal",
+      "published": "2026-12-18",
+      "location": "Chinakuri mine, Asansol, West Bengal, India",
+      "status": "developing"
+    },
+    {
+      "summary": "Physicists at the Large Hadron Collider found a trio of fleeting tetraquarks, particles made of four quarks, reported in Science Advances. It is the first time a whole family of exotic tetraquarks has been spotted. The three peaks exceed the five-sigma discovery standard, though some theorists say the particles' exact nature remains murky.",
+      "publication": "Science (news)",
+      "url": "https://www.science.org/content/article/scientists-discover-entire-family-weird-particles-called-tetraquarks",
+      "published": "2026-12-18",
+      "location": "CERN, Geneva, Switzerland",
+      "status": "confirmed"
+    },
+    {
+      "summary": "The Netherlands is spending 80 million euros on a winding 4-kilometre tidal river through the Afsluitdijk barrier, due to start operating in 2027. Critically endangered European eel and smelt are among the species seeking passage. Acoustic tags show salmon, sea trout and sea lampreys already find and use the existing passage.",
+      "publication": "Science (news)",
+      "url": "https://www.science.org/content/article/giant-experiment-will-give-endangered-fish-new-migration-route-through-massive-sea-wall",
+      "published": "2026-12-18",
+      "location": "Afsluitdijk, Wadden Sea coast, Netherlands",
+      "status": "confirmed"
+    },
+    {
+      "summary": "England seized control of the first Test at the Wanderers as their fast bowlers blew South Africa away on a 13-wicket second day. England made 372, South Africa 150, and England closed on 88 for 2, a lead of 310. The match runs to 21 December.",
+      "publication": "ESPNcricinfo",
+      "url": "https://www.cricinfo.com/series/england-in-south-africa-2026-27-1525641/south-africa-vs-england-1st-test-1525671/match-report",
+      "published": "2026-12-18",
+      "location": "The Wanderers, Johannesburg, South Africa",
+      "status": "developing"
+    },
+    {
+      "summary": "A diver dressed as Santa dived into a tank of more than 3.5 million litres at Rio's AquaRio and fed sharks while visitors watched. Diver Felipe Luna said it began as a joke among the aquarium's divers to play with the children. It is an annual tradition, not a first.",
+      "publication": "EFE via Infobae",
+      "url": "https://www.infobae.com/america/agencias/2026/12/18/papa-noel-cambia-el-trineo-por-el-neopreno-y-bucea-entre-tiburones-en-rio-de-janeiro/",
+      "published": "2026-12-18",
+      "location": "AquaRio, Rio de Janeiro, Brazil",
+      "status": "confirmed"
+    },
+    {
+      "summary": "Sicily approved a pilot scheme offering people aged 18 to 25 up to 500 euros a month to build their future on the island. Only 1 million euros was approved, enough for at most 2,000 young people. Up to 163,000 young people left Sicily between 2011 and 2024. Critics call it a pre-election measure and want structural fixes.",
+      "publication": "Euronews (also BBC-sourced reports)",
+      "url": "https://www.euronews.com/video/2026/12/18/sicily-offers-young-people-500-a-month-to-stay-on-the-island",
+      "published": "2026-12-18",
+      "location": "Sicily, Italy",
+      "status": "confirmed"
+    }
+  ],
+  "concept": "A vast tidal causeway-world under a rust-red sun where a giant stone sentinel is slowly dismantled, a river is carved through a wall for eels, a particle ring blooms with three strange lights, and crowds queue at one narrow gate while ships burn on the far horizon.",
+  "mood": "Tense and sombre with dry absurdist humour and a few stubborn pockets of hope and wonder; heavy and gritty on the right where ships burn and the mine waits, lighter and stranger on the left where fish, particles and a diving Santa live.",
+  "palette": "Faded blue sky, large dusty red sun, charcoal smoke, sage green dike grass, ochre sand and trucks, rust cranes and hulls, muted yellow lamps and coins, off-white paper-grain highlights, with slightly misregistered screen-print edges.",
+  "standout_features": [
+    "A colossal weathered stone head of a helmeted sentinel, half-covered in scaffolding and ropes, being slowly dismantled block by block by cranes and tiny workers",
+    "A grey sea-dike wall running across the whole panorama, with a winding river cut through it carrying a giant stylised eel, surrounded by crowds with nets, lamps and curiosity",
+    "A circular particle ring half-buried in a field, with three glowing four-lobed knots rising from it like strange blossoms",
+    "A cutaway glass aquarium dome with a Santa-suited diver feeding sharks, watched by a packed crowd of small faces"
+  ],
+  "scene_description": "A panoramic causeway world under a flat faded-blue sky and a huge rust-red sun. Across the middle runs a long grey sea-dike wall, packed with tiny people, carts and gulls. A winding tidal river has been cut through it, and a giant patched eel sculpture glides along it while crowds hold lanterns, nets and jars, and small silver fish leap through the gap. At the left, a colossal weathered stone head of a helmeted sentinel looms over the crowd. Scaffolds, pulleys and cranes cover its face, and workers lower a carved ear on ropes. Small figures in blue caps fold tents, roll up cables, and pass a toolbox down a human chain. Ordinary people watch from rooftops, some waving, some with arms folded. Beside it, a circular ring of banked earth and pipes lies half-buried in a field. Three oddly knotted four-lobed shapes glow above it in pale yellow, and scientists with crooked spectacles, tangled scarves and notebooks gather around, arguing and pointing in different directions. At the centre-left, a cutaway glass aquarium dome holds a fat-bellied diver in a red suit and white beard, feeding sharks from a bucket. Children press their noses to the glass, and one shark has a sleepy expression. On the right, the sea turns dark and heavy. Eight small tankers and tugs sit on a strait under rust-coloured smoke, some listing and some burning, and tiny crews wave from decks. Further inland, a long snake of ochre aid trucks, donkey carts and people with empty bowls squeezes towards a single open gate in a long wall of shut gates. A stamping official sits on a stool above the queue, and a cook in an apron ladles stew from a huge pot beside it. In the foreground, a black coal headframe stands over a mine shaft. Rescuers with yellow lamps cluster around it, and rows of helmets are laid quietly on the ground while women and men wait in still silence, rendered with dignity. In the top corner, a cricket pitch sits on a hilltop. Fast bowlers hurl red balls, a stump cartwheels, and miniature spectators pack the stands. Near a harbour, young people with suitcases queue for a ferry. A few step away with coins in their hands and plant a lemon sapling. A heavy brass key is passed through a doorway between two tall doors, with a few suited figures peering through.",
+  "scores": {
+    "T": 7,
+    "G": 7,
+    "A": 4,
+    "H": 4,
+    "W": 5
+  },
+  "editorial_notes": "Left out the Raoni funeral (16 Dec) and Glossip sentencing (17 Dec) as outside the window. The Hormuz story rests on one news brief and is shown only as a general image of attacked ships, with no specific claims about individual vessels. The Hungary veto is shown as a door and key without claiming the formal opening happened. The Gaza aid curbs are an aid-group account that COGAT disputes, so the image shows the gate and queue without assigning blame beyond the system itself. The mine scene avoids spectacle and treats the 42 dead and 20 trapped with dignity. The Santa diving is a repeat annual event, played as light relief. Scores reflect a heavy news day with ongoing war, humanitarian distress and a mining tragedy, balanced by small hopeful and wonder-filled science and nature items.",
+  "caption": "SJ/2026.353 // T07-G07-A04-H04-W05",
+  "references_used": [
+    "01-C47F1EE3-37E1-40FF-9826-CF0F484B5F83.PNG",
+    "3A070444-8EF0-45D8-9255-B10B4F647C4A.PNG",
+    "7E3FF3B1-CB44-4610-948F-22A166EB0977.PNG",
+    "A4CE38C5-A03E-4305-B23F-F5A0D354ADB7.PNG"
+  ],
+  "qa": [
+    {
+      "pass": true,
+      "issues": []
+    }
+  ],
+  "image": "20261219-001041.jpg"
+}
