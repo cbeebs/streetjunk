@@ -58,7 +58,7 @@ def extract_json(text):
     return json.loads(text[a:b + 1])
 
 
-def claude_json(system, content, tools=None, max_tokens=8000):
+def claude_text(system, content, tools=None, max_tokens=8000):
     msgs = [{"role": "user", "content": content}]
     kw = {"tools": tools} if tools else {}
     for _ in range(8):
@@ -67,7 +67,19 @@ def claude_json(system, content, tools=None, max_tokens=8000):
             msgs.append({"role": "assistant", "content": r.content})
             continue
         break
-    return extract_json("".join(b.text for b in r.content if b.type == "text"))
+    return "".join(b.text for b in r.content if b.type == "text")
+
+
+def claude_json(system, content, tools=None, max_tokens=8000):
+    text = claude_text(system, content, tools, max_tokens)
+    for attempt in range(3):
+        try:
+            return extract_json(text)
+        except Exception as e:
+            log("JSON problem, asking for a repair:", e)
+            text = claude_text("You repair broken JSON. Output only the corrected JSON object. Escape any double quotes inside strings and remove any trailing text.",
+                               f"Error: {e}\n\nBROKEN JSON:\n{text}", max_tokens=max_tokens)
+    return extract_json(text)
 
 
 def history_summary():
@@ -84,25 +96,35 @@ def history_summary():
 
 def research(target, window_start, window_end):
     brief = (ROOT / "brief.md").read_text()
-    system = ("You are the editorial director and art director of StreetJunk. Use web search extensively "
-              "to find REAL, verified news. Reply with a single JSON object only, no prose.")
+    # Step 1: web research, plain-text notes (no JSON to get wrong)
+    notes = claude_text(
+        "You are a global news researcher for StreetJunk. Use web search extensively. Report only real, verified events.",
+        f"""Edition date (London): {target}. Editorial window: {window_start} to {window_end} (Europe/London).
+Recent editions (avoid repeating stories): {json.dumps(history_summary())}
+
+Search globally (about 12 searches across continents; include non-English and regional/local sources, not just US/UK media). Find 8-10 real stories from the window with a balanced spread: geopolitics, conflict or humanitarian, science/tech, nature, sport, culture, humour or absurdity, and something hopeful. Verify each against reliable reporting.
+For each story write one short block: summary (one or two sentences, plain words), publication, url, published date, location, status (confirmed, developing or alleged).
+Plain text list only.""",
+        tools=[{"type": "web_search_20250305", "name": "web_search", "max_uses": 20}], max_tokens=6000)
+    log("research notes collected:", len(notes), "chars")
+    # Step 2: design + JSON, no tools
+    system = "You are the editorial director and art director of StreetJunk. Reply with a single valid JSON object only. Do not use double quotes inside string values (use single quotes). No line breaks inside strings."
     user = f"""MASTER BRIEF:
 {brief}
 
-Edition date (London): {target}. Editorial window: {window_start} to {window_end} (Europe/London).
-Recent editions (avoid repeating concepts, compositions and stories): {json.dumps(history_summary())}
+VERIFIED STORY NOTES FOR {target}:
+{notes}
 
 Task:
-1. Search globally (aim for 12+ searches across continents, non-English and regional sources included). Select 8-12 verified stories from the window with a balanced emotional and geographic spread. Verify each against at least one reliable outlet.
-2. Design ONE coherent miniature-world composition for the day (not separate scenes), with 2-4 monumental standout elements, mood and palette notes.
-3. Write scene_description: a detailed, concrete visual description of the whole image (landscape, monumental elements, crowd groups, small hidden details tied to the stories). It must contain NO text, signage, letters, logos or flags with writing. Do not depict identifiable real people photorealistically; use caricature archetypes and symbols (a golden crown on a podium, a hollow suit at a lectern, etc). Treat tragedy with dignity.
+1. Convert the notes into the stories list (keep 8-10).
+2. Design ONE coherent miniature-world composition for the day (not separate scenes), with 2-4 monumental standout elements, plus mood and palette notes.
+3. Write scene_description: a detailed, concrete visual description of the whole image (landscape, monumental elements, crowd groups, small hidden details tied to the stories), 250-400 words. It must contain NO text, signage, letters, logos or flags with writing. Do not depict identifiable real people photorealistically; use caricature archetypes and symbols. Treat tragedy with dignity.
 4. Score the day as a whole, integers 0-9: T tension, G grief and suffering, A absurdity, H hope, W wonder.
 
 JSON schema:
-{{"stories":[{{"summary":"","publication":"","url":"","published":"YYYY-MM-DD","location":"","status":"confirmed|developing|alleged"}}],
+{{"stories":[{{"summary":"","publication":"","url":"","published":"YYYY-MM-DD","location":"","status":"confirmed"}}],
 "concept":"one sentence","mood":"","palette":"","standout_features":[""],"scene_description":"","scores":{{"T":0,"G":0,"A":0,"H":0,"W":0}},"editorial_notes":""}}"""
-    tools = [{"type": "web_search_20250305", "name": "web_search", "max_uses": 20}]
-    return claude_json(system, user, tools=tools, max_tokens=10000)
+    return claude_json(system, user, max_tokens=6000)
 
 
 STYLE_PROMPT = """Create a portrait 4:5 illustration in the exact visual language of the reference images (the first reference is the principal guide for colour, tone and aesthetic; do not copy any composition from them).
