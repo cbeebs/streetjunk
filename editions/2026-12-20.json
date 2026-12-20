@@ -1,0 +1,126 @@
+{
+  "date": "2026-12-20",
+  "mode": "publish",
+  "status": "generated",
+  "stage": "saved",
+  "started": "2026-12-20T08:59:44.196212+00:00",
+  "stories": [
+    {
+      "summary": "Thousands of protesters blocked a major highway and lit bonfires near Tel Aviv in the largest rally yet against PM Gadi Eisenkot's new government. Police said 29 officers were hurt and more than 20 people were arrested. Authorities warned against protest violence aimed at Arab citizens. The crowd was mostly right-wing, and Netanyahu urged supporters to fight the government.",
+      "publication": "NPR (AP report and photo)",
+      "url": "https://www.npr.org/sections/news/",
+      "published": "2026-12-20",
+      "location": "Tel Aviv, Israel",
+      "status": "developing"
+    },
+    {
+      "summary": "US intelligence reportedly believes Russia's GRU was behind the blasts at an explosives factory near Belgrade, according to the New York Times. Two senior US officials told RFE/RL the assessment is preliminary. Serbian authorities have announced no cause. Most outlets say 16 died, while RFE/RL says 14.",
+      "publication": "RFE/RL (also AFP, Kyiv Independent)",
+      "url": "https://www.rferl.org/a/serbia-explosives-russia-involvement-gru-intelligence/33924187.html",
+      "published": "2026-12-20",
+      "location": "Baric, near Belgrade, Serbia",
+      "status": "alleged"
+    },
+    {
+      "summary": "At least seven people were killed and 61 injured when Bangladeshi security forces opened fire on Awami League supporters blocking highways in support of Sheikh Hasina's planned return from India. Three died in Gopalganj and four in Madaripur. The party claims about a dozen dead, which is unverified.",
+      "publication": "Al Jazeera (AP also reported)",
+      "url": "https://www.aljazeera.com/news/2026/12/19/seven-killed-as-hasinas-supporters-clash-with-bangladeshi-security-forces",
+      "published": "2026-12-19",
+      "location": "Gopalganj and Madaripur, Bangladesh",
+      "status": "confirmed"
+    },
+    {
+      "summary": "A mudslide in Huancavelica destroyed about 40 houses and damaged 48 more. Rescuers have recovered 21 bodies and 11 to 13 people are missing. Peru is under a state of emergency over rain linked to the strongest El Nino on record. Related floods killed 24 in Paraguay and 11 in Ecuador.",
+      "publication": "The Nation (Pakistan), citing Peruvian officials; also NST (AFP)",
+      "url": "https://www.nation.com.pk/20-Dec-2026/least-21-killed-mudslide-peruvian-andes",
+      "published": "2026-12-20",
+      "location": "Huancavelica, Peru",
+      "status": "developing"
+    },
+    {
+      "summary": "Australia's Home Affairs department took some online services offline after a cyber incident affecting a limited number of non-core services. More than 60 Australian organisations have been hit in recent weeks, including Aldi and Kmart customers. Minister Tony Burke expects attacks to rise significantly over summer.",
+      "publication": "SBS News (Guardian Australia and BBC also reported)",
+      "url": "https://www.sbs.com.au/news/article/home-affairs-takes-some-online-services-offline-after-cyber-incident/55zqoryef",
+      "published": "2026-12-20",
+      "location": "Australia",
+      "status": "confirmed"
+    },
+    {
+      "summary": "Ningbo authorities announced Yunhu, China's oldest and deepest-buried coastal shell midden. Radiocarbon dating puts it at roughly 10,180 to 9,540 years old, about 2,000 years older than the previous record holder, Jingtoushan.",
+      "publication": "South China Morning Post",
+      "url": "https://www.scmp.com/news/china/science/article/3378672/relics-10000-year-old-marine-civilisation-unearthed-eastern-china",
+      "published": "2026-12-20",
+      "location": "Ningbo, Zhejiang, China",
+      "status": "confirmed"
+    },
+    {
+      "summary": "A real SOHO solar-observatory clip showing a winged bright dot that seems to change direction went viral as a supposed UFO. EarthSky says it is most likely sunlit debris near the spacecraft, and the video squeezes 108 minutes into 1.5 seconds. A CME may also bring auroras this weekend.",
+      "publication": "EarthSky",
+      "url": "https://earthsky.org/sun/sun-news-activity-solar-flare-cme-aurora-updates/",
+      "published": "2026-12-19",
+      "location": "Space (SOHO observatory); online",
+      "status": "confirmed"
+    },
+    {
+      "summary": "Premier League Saturday: Bournemouth 1-1 Coventry, Brentford 1-4 Newcastle, Leeds 3-0 Fulham, Liverpool 2-1 Tottenham, Manchester City 2-1 Hull. Haaland scored twice for City and Calvert-Lewin twice for Leeds against ten-man Fulham. Newcastle profited from a Brentford red card. A scoring-record claim for Haaland is unverified and is not used.",
+      "publication": "Xinhua (results); Dave Sport (match details)",
+      "url": "https://english.news.cn/20261220/1cf49c7555184af187d8768a79eab55a/c.html",
+      "published": "2026-12-20",
+      "location": "England",
+      "status": "confirmed"
+    },
+    {
+      "summary": "The US brokered three temporary Russia-Ukraine holiday ceasefires (24-26 Dec, 31 Dec-2 Jan, 6-8 Jan) alongside a 3,404-person prisoner exchange, the biggest since 2022. Rubio welcomed it but said peace is far off. Russia launched 311 drones overnight, and drones hit three ships off Romania's coast, which the Romanian president blamed on Russia.",
+      "publication": "ANI (Rubio remarks); NPR (swap); Kyiv Independent (Romania)",
+      "url": "https://www.aninews.in/news/world/us/rubio-says-theres-still-work-to-be-done-for-permanent-peace-in-ukraine-war-welcomes-holiday-ceasefire20261220092820/",
+      "published": "2026-12-20",
+      "location": "Ukraine, Russia and the Black Sea",
+      "status": "developing"
+    },
+    {
+      "summary": "Rescuers recovered four more bodies off Lampedusa, raising the shipwreck toll to 19, including nine children. Thirty-two people survived. The dinghy hit rocks after leaving Zuwara, Libya, on Wednesday. Humanitarian groups criticised Italy's migration policies.",
+      "publication": "AP (via Chron.com); Arab News (AFP)",
+      "url": "https://www.arabnews.com/world/death-toll-in-lampedusa-shipwreck-rises-to-19-3017117",
+      "published": "2026-12-19",
+      "location": "Lampedusa, Italy",
+      "status": "confirmed"
+    }
+  ],
+  "concept": "A dusk-lit terraced world built on a colossal ten-thousand-year-old shell mound, where bonfire highways, a mudslide, a hacked vault, a prisoner bridge and a drowned shoreline all hang off the same ancient heap while a winged speck drifts past the sun.",
+  "layout": "Portrait stack: aurora sky with a small pale sun and a winged speck at the top; a huge cutaway shell-mound mountain in the centre, with strata of ancient life, a football pitch on its flat top and a giant vault door in its flank; a mudslide scar and rescue chains on the left slope; a bonfire highway on the right slope; a plank bridge between two convoys across a gorge in the middle ground; a dark shoreline with rocks, a dinghy and lantern-bearing crowds along the bottom.",
+  "continuing_threads": [
+    "Prisoner-exchange bridge and ceasefire lanterns (Ukraine thread from 19 Dec, new moment)",
+    "Dark sea with a half-sunk boat (migration and Mediterranean grief, echoing the strait of ships but changed)"
+  ],
+  "mood": "Tense and sorrowful at the edges, wry in the middle, with a quiet wonder at the top. Dusk and firelight, a night of vigils, bonfires and deep time.",
+  "palette": "Dusk indigo and faded teal sky with a thin sage-green and dusty rose aurora, a pale muted-yellow sun, shell off-white and chalk, ochre and rust strata, bonfire orange and dusty red, charcoal smoke, wet-mud brown, sage greens, with cold slate blue in the sea.",
+  "standout_features": [
+    "A colossal cutaway shell-midden mountain, its strata of oyster, clam and bone layers showing tiny Neolithic families feasting and modern archaeologists brushing at the lowest layer",
+    "A giant round vault door set into the mound's flank, riddled with tiny fishing lines and worm-like hooks, while officials in hard hats patch holes with tape and a sleepy bureaucrat guards a keyhole",
+    "A long plank bridge across a gorge, two columns of weary people in blankets walking toward each other while three paper lanterns hang overhead",
+    "A pale sun with a tiny winged speck beside it, watched by a crowd with telescopes, deckchairs and a man pointing at the speck while a woman points at the aurora"
+  ],
+  "scene_description": "A tall dusk panorama in which a gigantic shell mound, cut open like a layer cake, rises from the middle of the picture. Its strata run from pale oyster white to rust and ochre, and in the lowest layer tiny Neolithic families squat around fires, while hunched archaeologists in sun hats lean in with brushes and sieves. Terraces wind up the mound like a hill town, packed with hundreds of small individually drawn people: vendors, grandmothers, a man carrying a ladder, a woman balancing a basket of shells, a child on a bent-nosed uncle's shoulders. On the flat summit is a lopsided football pitch with players in striped and plain shirts. One lanky striker with a huge stride has scored, a ref holds up a red card, a goalkeeper sulks, and the crowd on the banks roars in lopsided joy. In the mound's flank sits a huge round vault door with a wheel handle, cracked by tiny fishing lines, hooks and wriggling wormlike intruders pouring through the gaps, while officials in hard hats slap tape on the holes and a clerk snores beside a giant keyhole. On the left slope a brown mudslide scar tears down the hillside across a broken village of roofs and tilted beams. Long human chains pass buckets, spades and stretchers in silence, with a quiet row of candles and blankets laid out to one side. The right slope carries a wide highway blocked by a line of burning tyre bonfires and overturned carts. A huge crowd mills in orange light, a police line with shields stands opposite, and ambulances and stretchers weave through. Nearby in a ditch a ruined factory chimney smokes, and behind a torn curtain a hooded shadowy hand holds strings that lead nowhere, an unproven suggestion. Across a gorge in the middle ground, a long plank bridge carries two columns of exhausted people in blankets toward each other. Three paper lanterns hang above the bridge, and a cloud of tiny drones buzzes beyond a distant ridge, while small burnt ship hulls smoulder on a grey inlet. At the top, a pale muted sun with a thin winged speck beside it, an aurora ribbon, and rooftop astronomers with deckchairs, one pointing at the speck and another at the sky colours. Along the bottom, a dark shoreline with jagged rocks, a deflated dinghy half-sunk, rescuers wading with blankets, and a long row of small lanterns and tiny shoes set in a respectful line, nine of them small.",
+  "scores": {
+    "T": 7,
+    "G": 8,
+    "A": 4,
+    "H": 4,
+    "W": 5
+  },
+  "editorial_notes": "Left out: Asansol mine toll (unreconciled, and already covered 19 Dec) and Hormuz tanker figures (unverified). Serbia attribution rests on anonymous US officials, so it is shown only as an ambiguous shadow. The Haaland milestone claim is excluded as unverified. Bangladesh uses the confirmed seven dead, not the party's higher figure. No nature or wildlife story was found in the window, so Peru's El Nino and the shell mound carry the nature theme. The previous edition's stone head, red sun over the strait and mine headframe are not reused; only the Ukraine thread and the sea-and-grief thread carry over, in a new setting and palette.",
+  "caption": "SJ/2026.354 // T07-G08-A04-H04-W05",
+  "references_used": [
+    "01-C47F1EE3-37E1-40FF-9826-CF0F484B5F83.PNG",
+    "7E3FF3B1-CB44-4610-948F-22A166EB0977.PNG",
+    "3A070444-8EF0-45D8-9255-B10B4F647C4A.PNG",
+    "A4CE38C5-A03E-4305-B23F-F5A0D354ADB7.PNG"
+  ],
+  "qa": [
+    {
+      "pass": true,
+      "issues": []
+    }
+  ],
+  "image": "2026-12-20.jpg"
+}
