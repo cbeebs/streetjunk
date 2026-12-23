@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-23",
+  "mode": "publish",
+  "status": "generated",
+  "stage": "saved",
+  "started": "2026-12-23T09:34:00.541806+00:00",
+  "stories": [
+    {
+      "summary": "Russia and Ukraine traded strikes before the Christmas ceasefire. Officials said one person was killed in a ballistic missile attack on Kyiv and six in strikes on Zaporizhzhia, and a secondary summary citing BBC gives a higher national toll of at least 10, which is unconfirmed. The first of three-day ceasefires starts at 12:01am Moscow time on Thursday. Zelenskyy said Russia aims to take out all the bridges, and he claimed the first strike on a Russian target with Ukraine's own FP-7 missile.",
+      "publication": "Al Jazeera; Euronews (FP-7 claim)",
+      "url": "https://www.aljazeera.com/news/2026/12/23/russia-pounds-ukraines-kyiv-zaporizhzhia-ahead-of-christmas-ceasefire",
+      "published": "2026-12-23",
+      "location": "Kyiv and Zaporizhzhia, Ukraine",
+      "status": "developing"
+    },
+    {
+      "summary": "Trump met Israel's new PM Gadi Eisenkot at Mar-a-Lago and said there were no immediate plans for further military action against Iran. Iran vowed painful revenge after a drone strike in southern Iraq that it attributes to the US, which killed three Iranians and an Iraqi militant. The IRGC Navy claimed four tankers were hit by explosions and fire near the Strait of Hormuz. The tanker incidents and the strike attribution rest on Iranian claims.",
+      "publication": "Globe TV (wire summary); Archyde (IRGC claims via Mehr)",
+      "url": "https://globetv.app/news/world-news-24-hours-december-23-2026",
+      "published": "2026-12-23",
+      "location": "Palm Beach, southern Iraq, Strait of Hormuz",
+      "status": "confirmed for the meeting and Trump's remarks; tanker and Iraq claims alleged"
+    },
+    {
+      "summary": "The official toll from the explosives factory blasts at Baric near Belgrade rose from 16 to 20, after one victim died in hospital and forensic experts confirmed three more. Russia dismissed insinuations of its involvement. The cause has not been announced, and Eurojust investigators have arrived.",
+      "publication": "AP (via KSAT); Bangkok Post; TRT World",
+      "url": "https://www.ksat.com/business/2026/12/22/death-toll-from-serbias-explosives-factory-blasts-climbs-to-20/",
+      "published": "2026-12-22",
+      "location": "Baric, near Belgrade, Serbia",
+      "status": "confirmed for the toll; cause and any Russian link unconfirmed"
+    },
+    {
+      "summary": "SpaceX caught the Starship upper stage about 22 hours after catching the Super Heavy booster, the first time both parts were recovered in one mission. The ship released 24 Starlink V3 satellites in orbit.",
+      "publication": "Spaceflight Now",
+      "url": "https://spaceflightnow.com/2026/12/22/double-catch-historic-milestone-for-spacexs-revolutionary-starship-launcher/",
+      "published": "2026-12-22",
+      "location": "Starbase, Texas, USA",
+      "status": "confirmed"
+    },
+    {
+      "summary": "Clint Eastwood died at 96 at his ranch in Carmel, California, of natural causes according to a family statement. He directed 40 films, including the Oscar-winning Unforgiven and Million Dollar Baby.",
+      "publication": "Variety; NPR; ABC News; Rolling Stone",
+      "url": "https://variety.com/2026/film/news/clint-eastwood-dead-dirty-harry-oscar-winning-director-1236983344/",
+      "published": "2026-12-22",
+      "location": "Carmel, California, USA",
+      "status": "confirmed"
+    },
+    {
+      "summary": "An Argentine court convicted six members of Diego Maradona's medical team over his 2020 death. Neurosurgeon Leopoldo Luque received the toughest sentence, 10 years in prison. The defendants say they will appeal.",
+      "publication": "ABC News (Australia); CBC",
+      "url": "https://www.abc.net.au/news/2026-12-23/diego-maradona-medical-team-guilty-homicide-negligent/107530082",
+      "published": "2026-12-23",
+      "location": "San Isidro, Buenos Aires, Argentina",
+      "status": "confirmed"
+    },
+    {
+      "summary": "Lazio beat Inter 2-1 at San Siro in the Italian Super Cup, with Gustav Isaksen scoring twice. It is Lazio's first trophy since 2019-20, and the competition returned to Italy after five editions in Saudi Arabia.",
+      "publication": "Football Italia; Sky Sport Italia",
+      "url": "https://football-italia.net/supercoppa-inter-1-2-lazio-isaksen-double/",
+      "published": "2026-12-22",
+      "location": "Milan, Italy",
+      "status": "confirmed"
+    },
+    {
+      "summary": "A bushfire fuelled by Tuesday's heatwave destroyed several buildings near Launceston, Tasmania. Power was cut to about 11,000 households and businesses in South Australia. A cool change on Wednesday brought partial relief, with a bushfire north-east of Launceston and grass fires near Ballarat and in the Riverland downgraded. Fires are still burning in places and losses are still being assessed.",
+      "publication": "Yahoo News Australia; Newsbeep",
+      "url": "https://au.news.yahoo.com/aussie-city-hottest-night-eight-224511203.html",
+      "published": "2026-12-23",
+      "location": "Tasmania, Victoria and South Australia, Australia",
+      "status": "developing"
+    },
+    {
+      "summary": "Jalisco prosecutors arrested writer Sergio Jesus Rodriguez Mendez on 18 Dec for allegedly glorifying crime over a vampire novel, and the Mexican president has questioned the case. The notes are cut off, so further details are not available.",
+      "publication": "Not stated in the notes",
+      "url": "",
+      "published": "2026-12-23",
+      "location": "Jalisco, Mexico",
+      "status": "partial; only the arrest, the allegation and the president's questioning are in the notes"
+    }
+  ],
+  "concept": "A sprawling dusk-to-dawn Western mesa country where a lone poncho rider's shadow stretches across a crowd of mourners, football fans, litigants and firefighters, while a giant sand clock counts down to a Christmas truce and a rocket sits in its tower like a candle.",
+  "layout": "Top: a sky split from smoky bushfire orange on the left to cool-change blue on the right, with a colossal sand clock at top centre; centre-right: a huge stone mesa with a tiny poncho rider on its rim and a long shadow; centre-left: a hillside pitch with a cup and a giant balance scale with a dock; far right: a slim launch tower holding an upright ship; left slope: bushfire and slack power lines; lower middle: a long narrow basin of toy-sized burning tankers; bottom: a dense foreground crowd with a row of twenty lamps in a ruined shed yard and a gothic book-castle in the lower right.",
+  "continuing_threads": [
+    "Ceasefire countdown, with lanterns now inside a giant sand clock (Ukraine thread from 19-22 Dec, new moment)",
+    "Burning ships on a strait, shrunk to toy tankers in a basin (Hormuz thread)",
+    "Rocket catch tower, now a quiet candle-like silhouette (Starship thread from 22 Dec)",
+    "Stone-faced watcher motif, now a lone rider on a mesa"
+  ],
+  "mood": "Tense and sorrowful, with dry satire and a stubborn thread of festive relief; a long-shadow evening that turns to a cool morning on the right. Grief is kept dignified, absurdity sits with the powerful and the prosecutors, and the rocket brings a small note of wonder.",
+  "palette": "Dusty smoke orange and rust on the left giving way to faded blue on the right, a big muted red sun sinking into charcoal smoke, ochre mesa and sand, sage-green scrub, off-white paper and candle light, sky-blue and off-white fan colours, muted yellow lamps, cold slate in the basin water.",
+  "standout_features": [
+    "A colossal ochre mesa with a tiny poncho-and-hat rider on its rim, casting a shadow across thousands of tiny hat-tipping figures, deck-chair cinema-goers and a single toppled film reel",
+    "A giant sand clock at the top of the sky with a sliver of sand left, small lanterns hung on its frame and slim missile trails crossing behind it",
+    "A huge balance scale on a hillside pitch: a football on one pan, a heap of medical bags and a stethoscope on the other, six small figures in a wooden dock while an eagle with a cup perches on the beam",
+    "A gothic castle made of a giant open book with page-bats swarming out of its windows, a stamp-wielding prosecutor on the stairs and a raised-eyebrow official watching from a balcony"
+  ],
+  "scene_description": "A dusty Western country at the end of a long day, one wide landscape under a sky that changes from left to right. On the left the sky is smoky orange and a low red sun sinks behind a burning hillside. Small firefighters with hoses, kangaroos bolting and a scorched farmhouse sit among slack power lines whose bulbs have gone dark. Toward the right the smoke breaks and a cool blue change rolls in as a long bank of cloud, with tiny people in the shade lifting their hats and fanning themselves. At the top centre hangs a colossal sand clock on a frame strung with small paper lanterns. Only a sliver of sand remains in its top bulb, and thin missile trails cross the sky behind it, one fatter and stubbier than the rest, drawn with a crooked little flag of pride. Right of centre rises a huge stone mesa. On its rim a tiny lone rider in a poncho and wide hat stands against the sun, and his shadow runs the whole length of the plain across a crowd of tiny hat-tippers, deck-chair cinema fans with popcorn tubs, and a few mourners with candles, all squinting upward. To the left of the mesa is a green hillside pitch where tiny fans in sky-blue and off-white pour over each other, a squat eagle on a beam holds a cup above a huge balance scale, a football in one pan and a mound of medical bags in the other, and six figures stand awkwardly in a wooden dock while a lawyer unrolls an endless scroll of blank paper toward the horizon. On the far right a slim launch tower holds an upright silver ship like a candle in a candlestick, with crowds below holding sparklers and two huge catch arms resting open beside it. Below the mesa runs a long narrow basin like a bathtub with toy-sized tankers, small fires on their decks and bath-duck lifeboats, under a hovering drone. On a nearby green terrace two caricature leaders, one with a swept golden hairdo, shake hands on a golf lawn while a thundercloud shaped like a clenched fist gathers over the far hills. In the foreground a ruined factory yard has a row of twenty small lamps set out in the dust, white-suited investigators with magnifying glasses stand at the edge, and a sealed envelope sits on a table. In the lower right a gothic castle made of an open book releases swarms of page-bats, with a prosecutor on the steps holding an oversized stamp and a small caged writer at a desk with a quill, watched by a raised-eyebrow official on the balcony.",
+  "scores": {
+    "T": 8,
+    "G": 7,
+    "A": 5,
+    "H": 3,
+    "W": 5
+  },
+  "editorial_notes": "Story 9 (Mexico vampire novel) was cut off in the notes and the tenth story is absent, so only the arrest on 18 Dec, the allegation of glorifying crime and the president's questioning are used, and no further details are invented. Ukrainian death tolls differ between sources and the FP-7 strike is Zelenskyy's claim, so the missile is shown only as a small proud stubby shape among the trails. The Hormuz tanker hits and the Iraq strike attribution are Iranian claims, so the tankers are shown as small",
+  "caption": "SJ/2026.357 // T08-G07-A05-H03-W05",
+  "references_used": [
+    "01-C47F1EE3-37E1-40FF-9826-CF0F484B5F83.PNG",
+    "3A070444-8EF0-45D8-9255-B10B4F647C4A.PNG",
+    "7E3FF3B1-CB44-4610-948F-22A166EB0977.PNG",
+    "A4CE38C5-A03E-4305-B23F-F5A0D354ADB7.PNG"
+  ],
+  "qa": [
+    {
+      "pass": false,
+      "issues": [
+        "The handshake on the golf green shows recognizable caricatures of real political figures. One is drawn with an exaggerated short, heavy body, which reads as a mocking caricature and risks offensive stereotype imagery. Replace both with invented, non-identifiable characters.",
+        "The lower-left foreground (lantern field and hazmat figures) is sparser and more repetitive than the dense crowds elsewhere. The lanterns and white suits repeat with little variation. Add more incidental miniature detail there to match the rest of the world.",
+        "The scroll, the book pages and the flying papers are mostly clean. Check them at full resolution for pseudo-letters that read as words, and replace any with abstract scribbles or pictograms."
+      ]
+    },
+    {
+      "pass": true,
+      "issues": []
+    }
+  ],
+  "image": "2026-12-23.jpg"
+}
