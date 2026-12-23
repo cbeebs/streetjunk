@@ -1,8 +1,8 @@
 {
   "date": "2026-12-23",
   "mode": "publish",
-  "status": "generated",
-  "stage": "saved",
+  "status": "published",
+  "stage": "done",
   "started": "2026-12-23T09:34:00.541806+00:00",
   "stories": [
     {
@@ -124,5 +124,9 @@
       "issues": []
     }
   ],
-  "image": "2026-12-23.jpg"
+  "image": "2026-12-23.jpg",
+  "instagram_media_id": "18082790600751808",
+  "instagram_permalink": "https://www.instagram.com/p/DhSVE2_DQNU/",
+  "instagram_timestamp": "2026-12-23T09:41:17+0000",
+  "confirmed_at": "2026-12-23T09:41:20.046471+00:00"
 }
