@@ -1,8 +1,8 @@
 {
   "date": "2026-12-24",
   "mode": "publish",
-  "status": "generated",
-  "stage": "saved",
+  "status": "published",
+  "stage": "done",
   "started": "2026-12-24T09:50:40.692896+00:00",
   "stories": [],
   "concept": "A hushed Christmas Eve winter world holds its breath around a colossal muffled bell, a towering shuttered advent-window tower and a tired red sun resting on the horizon, as ordinary people on a frozen lake wait, share food and keep their lamps lit.",
@@ -41,5 +41,9 @@
       "issues": []
     }
   ],
-  "image": "2026-12-24.jpg"
+  "image": "2026-12-24.jpg",
+  "instagram_media_id": "18075500195789845",
+  "instagram_permalink": "https://www.instagram.com/p/DhU7ZbgjZm2/",
+  "instagram_timestamp": "2026-12-24T09:54:38+0000",
+  "confirmed_at": "2026-12-24T09:54:42.651839+00:00"
 }
