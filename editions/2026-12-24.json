@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-24",
+  "mode": "publish",
+  "status": "generated",
+  "stage": "saved",
+  "started": "2026-12-24T09:50:40.692896+00:00",
+  "stories": [],
+  "concept": "A hushed Christmas Eve winter world holds its breath around a colossal muffled bell, a towering shuttered advent-window tower and a tired red sun resting on the horizon, as ordinary people on a frozen lake wait, share food and keep their lamps lit.",
+  "layout": "Left: a colossal bronze bell on a snowy hill with its clapper bound in rags; centre: a tall apartment-block tower with hundreds of small shuttered windows, a few open and lit; right: a huge low red sun lying on a frozen horizon beside a dark pine line; foreground and middle band: a wide frozen lake and market causeway packed with small crowds, with a line of mismatched lanterns snaking from bottom left to the tower.",
+  "continuing_threads": [
+    "Low red sun on the horizon, now tired and resting over ice instead of a burning strait",
+    "Lanterns and the holiday ceasefire calendar (scheduled for 24-26 Dec per earlier verified notes), shown as a quiet pause and not as an outcome",
+    "Stone-faced watcher motif, now a bell with a bound clapper"
+  ],
+  "mood": "Hushed, wary and tender. A held breath on a long cold night, with dry humour in the small domestic details, grief present but dignified, and a faint wonder in the lamplight. No forced cheer.",
+  "palette": "Dusk indigo and faded blue sky shading to off-white snow haze, a big dusty red sun, bronze and ochre bell and lamp windows, sage-green pines, rust roofs, charcoal smoke from chimneys, muted yellow lantern light, cold slate ice.",
+  "standout_features": [
+    "A colossal bronze bell on a hilltop with its clapper wrapped in rags and tiny people on ladders and ropes keeping it quiet, while a goat chews the rope",
+    "A towering apartment-block tower covered in hundreds of tiny shuttered windows, some open to show small scenes: a table laid for an absent guest, a cat on a radiator, a violinist, a night-shift nurse eating soup",
+    "A huge tired red sun lying on the frozen horizon like a lantern put down for the night, with its reflection cracked across the ice and tiny skaters crossing it"
+  ],
+  "scene_description": "A wide frozen lake under a deep indigo sky fills the lower half of the image, and a dense, wobbly crowd covers every inch of the ice and the market causeway. Skaters, ice fishermen with tiny stools, sled-pullers, carol singers with lopsided scarves, a baker with a tray of loaves on his head, couples arguing over a tangled string of lights, a man carrying an absurdly large fir tree that is carrying him, and queues at steaming soup pots. Tiny stalls sell paper stars, knitted hats and roasted chestnuts. A long snaking line of mismatched lanterns runs from the bottom left corner to the foot of the tower, carried by people of every shape: tall and stooped, round and short, big-nosed, big-eared, cross-eyed. On the left hill stands a colossal bronze bell, its clapper bound in rags, with tiny figures on ladders and ropes holding it quiet. Below it a small group in mismatched coats passes a thermos and a loaf across a low wire fence, a quiet pause between two sides who rarely meet, shown without any insignia. In the centre rises a tall tenement tower of hundreds of shuttered windows like an advent calendar, a few thrown open with lit scenes: a table set for an absent guest, a violinist, a nurse eating soup on a night shift, a cat on a radiator, a grandmother video-calling a tablet held by a baby. Smoke from rusting chimneys curls into the sky. On the right, a huge dusty red sun lies low on a frozen horizon beside a dark pine line, its reflection cracked across the ice, with tiny skaters crossing the reflection. Among the pines, small rescue and repair crews work by lamplight on a dark line of pylons. Hidden details: a snowman wearing a hard hat, a dog towing a sled of presents, a lone astronaut mannequin used as a scarecrow, a fishing hole with a small boot sticking out, a pair of owls watching the crowd, a tiny paper boat on a chain of lanterns. The whole world looks exhausted but gently awake, waiting for midnight.",
+  "scores": {
+    "T": 5,
+    "G": 4,
+    "A": 3,
+    "H": 5,
+    "W": 4
+  },
+  "editorial_notes": "No verified story notes were supplied for 2026-12-24, so no stories are listed and none have been invented; no outlets or URLs are cited. This edition is a provisional holding image built only from the previously verified fact that holiday ceasefires were scheduled to begin on 24 Dec, plus seasonal, non-news imagery. It makes no claim that any ceasefire held or failed. Scores are provisional editorial estimates, not a judgement of verified news. Please supply verified notes to replace this with a news-led edition.",
+  "caption": "SJ/2026.358 // T05-G04-A03-H05-W04",
+  "references_used": [
+    "01-C47F1EE3-37E1-40FF-9826-CF0F484B5F83.PNG",
+    "3A070444-8EF0-45D8-9255-B10B4F647C4A.PNG",
+    "7E3FF3B1-CB44-4610-948F-22A166EB0977.PNG",
+    "A4CE38C5-A03E-4305-B23F-F5A0D354ADB7.PNG"
+  ],
+  "qa": [
+    {
+      "pass": true,
+      "issues": []
+    }
+  ],
+  "image": "2026-12-24.jpg"
+}
