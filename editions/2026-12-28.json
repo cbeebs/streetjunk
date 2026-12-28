@@ -3,7 +3,7 @@
   "mode": "publish",
   "status": "failed",
   "stage": "research",
-  "started": "2026-12-28T10:51:33.317117+00:00",
+  "started": "2026-12-28T12:45:57.044308+00:00",
   "error": "research failed after 3 attempts",
   "failed_stage": "research"
 }
