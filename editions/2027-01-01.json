@@ -1,0 +1,9 @@
+{
+  "date": "2027-01-01",
+  "mode": "publish",
+  "status": "failed",
+  "stage": "research",
+  "started": "2027-01-01T10:41:25.705501+00:00",
+  "error": "research failed after 3 attempts",
+  "failed_stage": "research"
+}
